@@ -1,5 +1,7 @@
 # BillBack MCP connector
 
+[![BillBack MCP connector](https://glama.ai/mcp/connectors/com.usebillback/billback/badges/score.svg)](https://glama.ai/mcp/connectors/com.usebillback/billback)
+
 BillBack checks US medical bills, insurance statements (EOBs) and denial letters for likely errors and patient rights, with the official rule behind each finding. This repository documents BillBack's **remote** MCP server so AI assistants can use it. The server is hosted by BillBack; there is nothing to install or run.
 
 - **Server URL:** `https://usebillback.com/mcp`
@@ -39,6 +41,10 @@ claude mcp add --transport http billback https://usebillback.com/mcp
   }
 }
 ```
+
+## Try it on Glama
+
+BillBack's [Glama listing](https://glama.ai/mcp/connectors/com.usebillback/billback) shows the tools, their quality score and a live health check, and you can call the tools online with the [MCP Inspector](https://glama.ai/mcp/inspector) before adding the connector.
 
 ## Try asking
 
