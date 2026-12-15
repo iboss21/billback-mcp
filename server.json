@@ -1,0 +1,9 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.usebillback/billback",
+  "title": "BillBack",
+  "description": "Check US medical bills, EOBs and denials for errors and patient rights, with official sources.",
+  "version": "1.0.0",
+  "websiteUrl": "https://usebillback.com/connector",
+  "remotes": [{ "type": "streamable-http", "url": "https://usebillback.com/mcp" }]
+}
