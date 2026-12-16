@@ -1,14 +1,14 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "billback",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Check US hospital, doctor, lab and ambulance bills for likely billing errors and hospital financial assistance, with the rule behind each finding.",
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "BillBack",
         "shortDescription": "Check medical bills for errors",
-        "longDescription": "BillBack checks the numbers on a US hospital, doctor, lab or ambulance bill, a collection notice or a good faith estimate. It flags likely billing errors, such as the same charge listed twice, charge lines that don't add up to the total, or a bill that isn't itemized, and protections a person may have: time before collections at nonprofit hospitals, hospital financial assistance (charity care), and disputing a self-pay bill that is well above its good faith estimate. Each finding comes with the fixed rule behind it and its official source. It also gives free letter templates (itemized bill request, billing dispute, pause collections, estimate dispute, financial assistance application) and plain guides. Read-only: BillBack checks the billing fields in memory and stores nothing. Self-help software, not legal or medical advice.",
+        "longDescription": "BillBack checks the numbers on a US hospital, doctor, lab or ambulance bill, a collection notice or a good faith estimate. It flags likely billing errors, such as the same charge listed twice, charge lines that don't add up to the total, or a bill that isn't itemized, and protections a person may have: time before collections at nonprofit hospitals, hospital financial assistance (charity care), and disputing a self-pay bill that is well above its good faith estimate. Each finding comes with the fixed rule behind it and its official source. It also gives letter templates (itemized bill request, billing dispute, pause collections, estimate dispute, financial assistance application) and plain guides. Read-only: BillBack checks the billing fields in memory and stores nothing. Self-help software, not legal or medical advice.",
         "developerName": "Like a King Inc.",
         "category": "Finance",
         "logo": "./assets/logo.png",
