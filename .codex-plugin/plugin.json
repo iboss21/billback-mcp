@@ -1,0 +1,22 @@
+{
+  "name": "billback",
+  "version": "1.1.0",
+  "description": "Check US medical bills, EOBs and denial letters for likely errors and patient rights, with free dispute and appeal letters.",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "BillBack",
+    "shortDescription": "Check a US medical bill for errors",
+    "longDescription": "Check a US medical bill, insurance statement (EOB) or denial letter for likely errors and rights you may have, each with the official rule behind it, and get free letters to dispute, appeal or ask for financial help. Read-only; nothing is stored.",
+    "developerName": "Like A King Inc.",
+    "category": "Lifestyle",
+    "capabilities": ["Read"],
+    "websiteURL": "https://usebillback.com",
+    "privacyPolicyURL": "https://usebillback.com/privacy",
+    "termsOfServiceURL": "https://usebillback.com/terms",
+    "composerIcon": "./assets/icon-240.png",
+    "logo": "./assets/logo.png",
+    "brandColor": "#0B1220",
+    "defaultPrompt": ["My ER bill says I owe $1,840 but my EOB says $250. Is that wrong?", "Write me a letter asking the hospital for an itemized bill."]
+  }
+}

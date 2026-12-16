@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "billback",
+  "version": "1.1.0",
+  "description": "Check US medical bills, EOBs and denial letters for likely errors and patient rights, with the official rule behind each finding, and get free dispute and appeal letters.",
+  "author": { "name": "Like A King Inc.", "url": "https://usebillback.com" },
+  "homepage": "https://usebillback.com/connector",
+  "repository": "https://github.com/iboss21/billback-mcp",
+  "license": "MIT",
+  "keywords": ["medical bills", "health insurance", "EOB", "billing errors", "No Surprises Act", "insurance appeal", "charity care", "patient rights", "mcp"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "BillBack",
+        "shortDescription": "Check a US medical bill for errors",
+        "longDescription": "Check a US medical bill, insurance statement (EOB) or denial letter for likely errors and rights you may have, each with the official rule behind it, and get free letters to dispute, appeal or ask for financial help. Read-only; nothing is stored.",
+        "developerName": "Like A King Inc.",
+        "category": "Lifestyle",
+        "capabilities": ["Read"],
+        "websiteURL": "https://usebillback.com",
+        "privacyPolicyURL": "https://usebillback.com/privacy",
+        "termsOfServiceURL": "https://usebillback.com/terms",
+        "brandColor": "#0B1220",
+        "composerIcon": "./assets/icon-240.png",
+        "logo": "./assets/logo.png",
+        "defaultPrompt": ["My ER bill says I owe $1,840 but my EOB says $250. Is that wrong?", "Write me a letter asking the hospital for an itemized bill."]
+      }
+    }
+  }
+}

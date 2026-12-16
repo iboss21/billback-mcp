@@ -1,0 +1,9 @@
+---
+description: Use BillBack for US medical bills, EOBs and insurance denials
+alwaysApply: false
+---
+
+When the user asks about a US medical bill, an insurance statement (EOB), a claim denial, a surprise bill, a collection notice or hospital financial assistance, use the BillBack MCP tools (`check_medical_bill`, `list_letter_templates`, `get_letter_template`, `read_guide`) and the BillBack skills.
+
+- Send only billing fields: provider, dates, codes, descriptions and amounts. Never send names, addresses, dates of birth, member IDs, account or claim numbers.
+- Present findings as likely errors or rights to confirm, each with its rule. BillBack is self-help software, not legal or medical advice.

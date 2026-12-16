@@ -1,0 +1,16 @@
+{
+  "name": "billback",
+  "owner": { "name": "BillBack", "url": "https://usebillback.com" },
+  "metadata": { "description": "The official BillBack marketplace: check US medical bills for errors from Claude Code.", "version": "1.1.0" },
+  "plugins": [
+    {
+      "name": "billback",
+      "source": "./",
+      "description": "Check US medical bills, EOBs and denial letters for likely errors and patient rights, with the official rule behind each finding, and get free dispute and appeal letters.",
+      "version": "1.1.0",
+      "homepage": "https://usebillback.com/connector",
+      "category": "productivity",
+      "keywords": ["medical bills", "health insurance", "EOB", "billing errors", "insurance appeal", "mcp"]
+    }
+  ]
+}

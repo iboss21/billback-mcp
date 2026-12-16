@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "billback": { "type": "http", "url": "https://usebillback.com/mcp" }
+  }
+}

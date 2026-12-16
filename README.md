@@ -22,17 +22,36 @@ BillBack checks US medical bills, insurance statements (EOBs) and denial letters
 
 Every tool has a `title` and `readOnlyHint` annotation.
 
-## Add it
+## Install
 
-**Claude (claude.ai, desktop):** Settings > Connectors > Add custom connector, then paste `https://usebillback.com/mcp`.
-
-**Claude Code:**
+### Claude Code (plugin: connector + skills + slash commands)
 
 ```bash
-claude mcp add --transport http billback https://usebillback.com/mcp
+/plugin install billback --marketplace iboss21/billback-mcp
 ```
 
-**Any MCP client** that supports remote servers:
+Or in two steps:
+
+```bash
+claude plugin marketplace add iboss21/billback-mcp
+claude plugin install billback@billback
+```
+
+Then use `/billback:check`, `/billback:letter` or `/billback:appeal`, or just ask about a bill.
+
+### Claude (claude.ai and desktop)
+
+Settings > Connectors > Add custom connector, then paste `https://usebillback.com/mcp`.
+
+### Cursor
+
+[Add BillBack to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=billback&config=eyJ1cmwiOiJodHRwczovL3VzZWJpbGxiYWNrLmNvbS9tY3AifQ%3D%3D) (MCP install link), or install the full plugin (connector, skills, commands and a rule) from this repository: it has a `.cursor-plugin/plugin.json` manifest.
+
+### Codex and ChatGPT
+
+This repository is a Codex plugin (`.codex-plugin/plugin.json`: the connector plus the skills). The BillBack app for ChatGPT is in OpenAI's review.
+
+### Any MCP client
 
 ```json
 {
@@ -41,6 +60,19 @@ claude mcp add --transport http billback https://usebillback.com/mcp
   }
 }
 ```
+
+Agent Plugins standard: `plugin.json` and `mcp.json` at the root follow [agent-plugins.org](https://agent-plugins.org).
+
+## What's in the plugin
+
+| Part | What it does |
+|---|---|
+| Connector | The four read-only tools above, at `https://usebillback.com/mcp` |
+| `check-medical-bill` skill | Reads the paperwork, sends billing fields only (never identifiers), runs the check and explains each finding with its rule |
+| `medical-bill-letters` skill | Picks the right one of the eight letters and fills in what the person gave |
+| `insurance-appeal` skill | Explains an EOB or denial, finds the deadline and drafts the appeal |
+| Commands | `/billback:check`, `/billback:letter`, `/billback:appeal` (Claude Code and Cursor) |
+| Cursor rule | Use BillBack for medical bills; never send personal identifiers |
 
 ## Try it on Glama
 
