@@ -3,7 +3,7 @@
   "mcpServers": {
     "billback": {
       "type": "streamable-http",
-      "url": "https://usebillback.com/mcp/chatgpt",
+      "url": "https://usebillback.com/mcp",
       "extensions": {
         "com.openai": {
           "auth": {
