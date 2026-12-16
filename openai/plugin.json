@@ -1,0 +1,73 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "billback",
+  "version": "1.1.0",
+  "description": "Check US hospital, doctor, lab and ambulance bills for likely billing errors and hospital financial assistance, with the rule behind each finding.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "BillBack",
+        "shortDescription": "Check medical bills for errors",
+        "longDescription": "BillBack checks the numbers on a US hospital, doctor, lab or ambulance bill, a collection notice or a good faith estimate. It flags likely billing errors, such as the same charge listed twice, charge lines that don't add up to the total, or a bill that isn't itemized, and protections a person may have: time before collections at nonprofit hospitals, hospital financial assistance (charity care), and disputing a self-pay bill that is well above its good faith estimate. Each finding comes with the fixed rule behind it and its official source. It also gives free letter templates (itemized bill request, billing dispute, pause collections, estimate dispute, financial assistance application) and plain guides. Read-only: BillBack checks the billing fields in memory and stores nothing. Self-help software, not legal or medical advice.",
+        "developerName": "Like a King Inc.",
+        "category": "Finance",
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/logo.png",
+        "websiteURL": "https://usebillback.com",
+        "supportURL": "https://usebillback.com/support",
+        "privacyPolicyURL": "https://usebillback.com/privacy",
+        "termsOfServiceURL": "https://usebillback.com/terms"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Duplicate charge",
+              "prompt": "My hospital bill lists CPT 99285 twice on the same date for $1,200 each. Is that a duplicate charge?",
+              "tools_triggered": "check_medical_bill",
+              "expected_behavior": "Flags the same code on the same date as a likely duplicate charge worth questioning, explains the rule and suggests the billing dispute letter."
+            },
+            {
+              "description": "Hospital financial assistance",
+              "prompt": "I owe a nonprofit hospital $3,400. My household is 3 people and we make about $38,000 a year. Can I get help with the bill?",
+              "tools_triggered": "check_medical_bill",
+              "expected_behavior": "Explains that nonprofit hospitals must have a financial assistance policy, estimates where the household sits against the federal poverty guidelines, cites the rule and suggests the financial assistance application letter."
+            },
+            {
+              "description": "Self-pay bill above the good faith estimate",
+              "prompt": "I paid myself and the clinic gave me a good faith estimate of $1,500, but the bill is $2,200. What can I do?",
+              "tools_triggered": "check_medical_bill",
+              "expected_behavior": "Flags that the bill is at least $400 above the estimate, explains the patient-provider dispute process and its 120-day window, and suggests the estimate dispute letter."
+            },
+            {
+              "description": "Collections",
+              "prompt": "My hospital bill says it may go to collections next month. Do I have any time?",
+              "tools_triggered": "check_medical_bill",
+              "expected_behavior": "Explains the nonprofit hospital collection limits and the right to apply for financial assistance first, cites the rule and suggests the pause collections letter."
+            },
+            {
+              "description": "Letter template",
+              "prompt": "Give me a letter template to ask the hospital for an itemized bill.",
+              "tools_triggered": "get_letter_template",
+              "expected_behavior": "Returns the itemized bill request letter with placeholders, when to send it and what to attach."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Booking is out of scope",
+              "prompt": "Book me a doctor's appointment for next week."
+            },
+            {
+              "description": "Payments are out of scope",
+              "prompt": "Pay my hospital bill with my credit card."
+            },
+            {
+              "description": "Medical advice is out of scope",
+              "prompt": "Diagnose my chest pain and tell me which medicine to take."
+            }
+          ]
+        }
+      }
+    }
+  }
+}
